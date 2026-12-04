@@ -2,6 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+// An ad link (?ct=<token>) on an iPhone or iPad goes straight to the App Store, the token kept so App Store Connect counts the download.
+// Meta won't put an App Store link on a Traffic ad, so the ad points here. Everyone else (Android, desktop, link previews) sees the page.
+(function () {
+  var ct = new URLSearchParams(location.search).get('ct');
+  if (!ct || !/^[a-z0-9-]{1,40}$/.test(ct)) return;
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  if (ios) location.replace('https://apps.apple.com/app/apple-store/id6812730158?pt=118073939&ct=' + ct + '&mt=8');
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Waypoint Fitness: calorie counter and gym log in one app</title>
 <meta name="description" content="Waypoint Fitness is a calorie counter, macro tracker and gym log for iPhone and Apple Watch. Free, with no ads and no subscription.">
