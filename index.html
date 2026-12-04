@@ -292,5 +292,13 @@
   document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
 })();
 </script>
+<script>
+// ?ct=<token> (from an ad) goes onto every App Store link, so App Store Connect counts the downloads under that campaign
+(function () {
+  var ct = new URLSearchParams(location.search).get('ct');
+  if (!ct || !/^[a-z0-9-]{1,40}$/.test(ct)) return;
+  document.querySelectorAll('a[href*="apps.apple.com"]').forEach(function (a) { a.href = a.href.replace(/([?&]ct=)[^&]*/, '$1' + ct); });
+})();
+</script>
 </body>
 </html>
